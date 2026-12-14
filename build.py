@@ -132,8 +132,6 @@ def fetch_stats(login):
         "followers": user["followers"],
         "following": user["following"],
         "lang_bytes": lang_bytes,
-        "top_repos": [r["name"] for r in sorted(own, key=lambda r: -r["stargazers_count"])
-                      if r["name"].lower() != login.lower()][:2],
         "top_langs": ranked[:2],
         "updated": datetime.date.today().isoformat(),
     }
@@ -330,7 +328,6 @@ def render(theme, stats):
         "",
         kv_row("Hobbies.Software", CONFIG["hobby_sw"]),
         kv_row("Hobbies.Hardware", CONFIG["hobby_hw"]),
-        kv_row("Projects", ", ".join(stats.get("top_repos") or []) or "-"),
         "",
         ("sec", "- Contact"),
         *[kv_row(key, value) for key, value in CONFIG["contact"]],
