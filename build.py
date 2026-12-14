@@ -24,6 +24,10 @@ CONFIG = {
     "ide": ("VSCode, Android Studio", "IDEA, PyCharm, WebStorm, PhpStorm, CLion"),
     # 自动统计按字节排，占比小的语言永远进不了前三；点名要显示的写这里
     "prog_pin": ["PHP"],
+    # 仓库里有、但自己不会的语言（模板/主题带的字节），统计时直接过滤
+    "lang_exclude": ["CSS", "Svelte"],
+    # 标记/模板语言这行改成手写：仓库里有没有、用没用过，跟“会不会”是两回事
+    "computer": "HTML, Astro",
     "real": "Chinese, English",
     "hobby_sw": "blog, image classification, miniapp",
     "hobby_hw": "robot sim, self-hosted server",
@@ -171,7 +175,7 @@ MARKUP = {"HTML", "CSS", "SCSS", "Sass", "Less", "Vue", "Svelte", "Astro"}
 
 # 编程语言：自动取字节占比前三，再追加 prog_pin；放不下就从尾部裁，绝不越界
 def prog_list(stats):
-    langs = ranked_langs(stats, False)[:3]
+    langs = ranked_langs(stats)[:3]
     for pin in CONFIG.get("prog_pin") or []:
         if pin not in langs:
             langs.append(pin)
@@ -180,11 +184,12 @@ def prog_list(stats):
     return langs
 
 
-# 按字节占比排序后取出某一类；缓存里没有 lang_bytes 就返回空，行会显示 “-”
-def ranked_langs(stats, markup):
+# 编程语言按字节占比排序；缓存里没有 lang_bytes 就返回空，行会显示 “-”
+def ranked_langs(stats):
     data = stats.get("lang_bytes") or {}
-    order = [name for name, _ in sorted(data.items(), key=lambda kv: -kv[1])]
-    return [name for name in order if (name in MARKUP) is markup]
+    skip = set(CONFIG.get("lang_exclude") or [])
+    order = [n for n, _ in sorted(data.items(), key=lambda kv: -kv[1]) if n not in skip]
+    return [n for n in order if n not in MARKUP]
 
 
 # 键值行：键后面用点号补齐到固定总宽，同一渲染器里所有值自然右对齐
@@ -321,7 +326,7 @@ def render(theme, stats):
         kv_row("IDE.JetBrains", CONFIG["ide"][1]),
         "",
         kv_row("Languages.Programming", ", ".join(prog_list(stats)) or "-"),
-        kv_row("Languages.Computer", ", ".join(ranked_langs(stats, True)[:4]) or "-"),
+        kv_row("Languages.Computer", CONFIG["computer"]),
         kv_row("Languages.Real", CONFIG["real"]),
         "",
         kv_row("Hobbies.Software", CONFIG["hobby_sw"]),

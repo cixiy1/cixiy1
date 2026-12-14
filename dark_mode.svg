@@ -42,7 +42,7 @@ text, tspan {white-space: pre;}
 <text x="390" y="90"><tspan class="cc">. </tspan><tspan class="key">IDE</tspan><tspan class="cc">:..............................</tspan><tspan class="value"> VSCode, Android Studio</tspan></text>
 <text x="390" y="110"><tspan class="cc">. </tspan><tspan class="key">IDE.JetBrains</tspan><tspan class="cc">:..</tspan><tspan class="value"> IDEA, PyCharm, WebStorm, PhpStorm, CLion</tspan></text>
 <text x="390" y="150"><tspan class="cc">. </tspan><tspan class="key">Languages.Programming</tspan><tspan class="cc">:.....</tspan><tspan class="value"> Python, TypeScript, Dart, PHP</tspan></text>
-<text x="390" y="170"><tspan class="cc">. </tspan><tspan class="key">Languages.Computer</tspan><tspan class="cc">:..............</tspan><tspan class="value"> Astro, Vue, CSS, Svelte</tspan></text>
+<text x="390" y="170"><tspan class="cc">. </tspan><tspan class="key">Languages.Computer</tspan><tspan class="cc">:..........................</tspan><tspan class="value"> HTML, Astro</tspan></text>
 <text x="390" y="190"><tspan class="cc">. </tspan><tspan class="key">Languages.Real</tspan><tspan class="cc">:.........................</tspan><tspan class="value"> Chinese, English</tspan></text>
 <text x="390" y="230"><tspan class="cc">. </tspan><tspan class="key">Hobbies.Software</tspan><tspan class="cc">:....</tspan><tspan class="value"> blog, image classification, miniapp</tspan></text>
 <text x="390" y="250"><tspan class="cc">. </tspan><tspan class="key">Hobbies.Hardware</tspan><tspan class="cc">:..........</tspan><tspan class="value"> robot sim, self-hosted server</tspan></text>
