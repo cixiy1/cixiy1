@@ -22,6 +22,8 @@ CONFIG = {
     "os": "macOS, Linux",    # 你自己删减，写进来的都会原样显示
     # 两行 IDE：第一行通用编辑器，第二行 JetBrains 系（IntelliJ 用 IDEA 缩写省宽度）
     "ide": ("VSCode, Android Studio", "IDEA, PyCharm, WebStorm, PhpStorm, CLion"),
+    # 自动统计按字节排，占比小的语言永远进不了前三；点名要显示的写这里
+    "prog_pin": ["PHP"],
     "real": "Chinese, English",
     "hobby_sw": "blog, image classification, miniapp",
     "hobby_hw": "robot sim, self-hosted server",
@@ -167,6 +169,17 @@ def uptime(since):
 MARKUP = {"HTML", "CSS", "SCSS", "Sass", "Less", "Vue", "Svelte", "Astro"}
 
 
+# 编程语言：自动取字节占比前三，再追加 prog_pin；放不下就从尾部裁，绝不越界
+def prog_list(stats):
+    langs = ranked_langs(stats, False)[:3]
+    for pin in CONFIG.get("prog_pin") or []:
+        if pin not in langs:
+            langs.append(pin)
+    while langs and 4 + len("Languages.Programming") + len(", ".join(langs)) > TOTAL_CHARS:
+        langs.pop()
+    return langs
+
+
 # 按字节占比排序后取出某一类；缓存里没有 lang_bytes 就返回空，行会显示 “-”
 def ranked_langs(stats, markup):
     data = stats.get("lang_bytes") or {}
@@ -307,7 +320,7 @@ def render(theme, stats):
         kv_row("IDE", CONFIG["ide"][0]),
         kv_row("IDE.JetBrains", CONFIG["ide"][1]),
         "",
-        kv_row("Languages.Programming", ", ".join(ranked_langs(stats, False)[:3]) or "-"),
+        kv_row("Languages.Programming", ", ".join(prog_list(stats)) or "-"),
         kv_row("Languages.Computer", ", ".join(ranked_langs(stats, True)[:4]) or "-"),
         kv_row("Languages.Real", CONFIG["real"]),
         "",
