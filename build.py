@@ -12,17 +12,14 @@ import urllib.error
 import urllib.request
 
 # ---------- 改这里就够了 ----------
+# 原则：GitHub 上能查到的（仓库、star、关注、语言占比）全部自动算，不写死；
+#      只有 GitHub 不知道的（OS、真实语言、爱好）才写在下面
 CONFIG = {
     "handle": "yuki@yukiho",
     "login": "cixiy1",
     "since": "2022-04-03",  # 想显示真实生日就换成生日
     "portrait": "braille",   # braille：盲文点阵；image：直接内嵌头像图
-    "os": "macOS, Windows 11, Linux",
-    "host": "Guangdong Mech & Elec College",
-    "kernel": "Software Tech, 2026 intake",
-    "ide": "VSCode, PyCharm",
-    "prog": "TypeScript, Python, Dart, Java",
-    "computer": "Astro, HTML, CSS, YAML",
+    "os": "macOS, Linux",    # 你自己删减，写进来的都会原样显示
     "real": "Chinese, English",
     "hobby_sw": "blog, image classification, miniapp",
     "hobby_hw": "robot sim, self-hosted server",
@@ -99,7 +96,7 @@ def fetch_avatar(login):
     return os.path.exists(AVATAR_FILE)
 
 
-# 汇总仓库数、star 数、关注数，以及按仓库数排序的语言
+# 汇总仓库数、star 数、关注数；语言按 /languages 的字节占比算，不按仓库个数
 def fetch_stats(login):
     user = json.loads(fetch_bytes(f"{API}/users/{login}"))
     repos, page = [], 1
@@ -110,18 +107,25 @@ def fetch_stats(login):
         repos.extend(chunk)
         page += 1
     own = [r for r in repos if not r["fork"]]
-    langs = {}
+    lang_bytes = {}
     for r in own:
-        if r["language"]:
-            langs[r["language"]] = langs.get(r["language"], 0) + 1
-    top = [name for name, _ in sorted(langs.items(), key=lambda kv: -kv[1])]
+        try:
+            for name, count in json.loads(fetch_bytes(r["languages_url"])).items():
+                lang_bytes[name] = lang_bytes.get(name, 0) + count
+        except (urllib.error.URLError, TimeoutError, ValueError):
+            # 单个仓库挂了就跳过，占位不准总比整张卡空掉好
+            print(f"跳过 {r['name']} 的语言统计", file=sys.stderr)
+    ranked = [name for name, _ in sorted(lang_bytes.items(), key=lambda kv: -kv[1])]
     return {
         "login": user["login"],
         "repos": user["public_repos"],
         "stars": sum(r["stargazers_count"] for r in own),
         "followers": user["followers"],
         "following": user["following"],
-        "top_langs": top[:2],
+        "lang_bytes": lang_bytes,
+        "top_repos": [r["name"] for r in sorted(own, key=lambda r: -r["stargazers_count"])
+                      if r["name"].lower() != login.lower()][:2],
+        "top_langs": ranked[:2],
         "updated": datetime.date.today().isoformat(),
     }
 
@@ -155,6 +159,17 @@ def uptime(since):
         days += (datetime.date(prev_year, prev_month, 1) - datetime.timedelta(days=1)).day
     years, months = divmod(months, 12)
     return f"{years} years, {months} months, {days} days"
+
+
+# 标记/模板语言单独归一类，免得 Astro、Vue 混进 “Programming”
+MARKUP = {"HTML", "CSS", "SCSS", "Sass", "Less", "Vue", "Svelte", "Astro"}
+
+
+# 按字节占比排序后取出某一类；缓存里没有 lang_bytes 就返回空，行会显示 “-”
+def ranked_langs(stats, markup):
+    data = stats.get("lang_bytes") or {}
+    order = [name for name, _ in sorted(data.items(), key=lambda kv: -kv[1])]
+    return [name for name in order if (name in MARKUP) is markup]
 
 
 # 键值行：键后面用点号补齐到固定总宽，同一渲染器里所有值自然右对齐
@@ -285,16 +300,14 @@ def render(theme, stats):
     rows = [
         kv_row("OS", CONFIG["os"]),
         kv_row("Uptime", uptime(CONFIG["since"])),
-        kv_row("Host", CONFIG["host"]),
-        kv_row("Kernel", CONFIG["kernel"]),
-        kv_row("IDE", CONFIG["ide"]),
         "",
-        kv_row("Languages.Programming", CONFIG["prog"]),
-        kv_row("Languages.Computer", CONFIG["computer"]),
+        kv_row("Languages.Programming", ", ".join(ranked_langs(stats, False)[:3]) or "-"),
+        kv_row("Languages.Computer", ", ".join(ranked_langs(stats, True)[:4]) or "-"),
         kv_row("Languages.Real", CONFIG["real"]),
         "",
         kv_row("Hobbies.Software", CONFIG["hobby_sw"]),
         kv_row("Hobbies.Hardware", CONFIG["hobby_hw"]),
+        kv_row("Projects", ", ".join(stats.get("top_repos") or []) or "-"),
         "",
         ("sec", "- Contact"),
         *[kv_row(key, value) for key, value in CONFIG["contact"]],

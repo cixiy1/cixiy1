@@ -37,26 +37,24 @@ text, tspan {white-space: pre;}
 <text x="12" y="447.0" font-size="12" textLength="360" lengthAdjust="spacingAndGlyphs" style="white-space:pre">⣟⡾⣽⣞⣷⣻⣞⣷⣻⣻⣽⣿⡸⡨⡨⡐⡈⠠⠀⢅⢂⠢⡨⠨⡂⠕⡐⡡⢱⠩⣛⠏⡸⠠⢄⣂⣀⡐⢀⠂⠠⢀⢐⢀⣬⢞⡎⡧⡳⣕⢽</text>
 <text x="390" y="30"><tspan class="head">yuki@yukiho</tspan></text>
 <line x1="504" y1="25" x2="970" y2="25" stroke="#d0d7de" stroke-width="1.5"/>
-<text x="390" y="50"><tspan class="cc">. </tspan><tspan class="key">OS</tspan><tspan class="cc">:.............................</tspan><tspan class="value"> macOS, Windows 11, Linux</tspan></text>
+<text x="390" y="50"><tspan class="cc">. </tspan><tspan class="key">OS</tspan><tspan class="cc">:.........................................</tspan><tspan class="value"> macOS, Linux</tspan></text>
 <text x="390" y="70"><tspan class="cc">. </tspan><tspan class="key">Uptime</tspan><tspan class="cc">:.......................</tspan><tspan class="value"> 4 years, 8 months, 11 days</tspan></text>
-<text x="390" y="90"><tspan class="cc">. </tspan><tspan class="key">Host</tspan><tspan class="cc">:......................</tspan><tspan class="value"> Guangdong Mech &amp; Elec College</tspan></text>
-<text x="390" y="110"><tspan class="cc">. </tspan><tspan class="key">Kernel</tspan><tspan class="cc">:.......................</tspan><tspan class="value"> Software Tech, 2026 intake</tspan></text>
-<text x="390" y="130"><tspan class="cc">. </tspan><tspan class="key">IDE</tspan><tspan class="cc">:.....................................</tspan><tspan class="value"> VSCode, PyCharm</tspan></text>
-<text x="390" y="170"><tspan class="cc">. </tspan><tspan class="key">Languages.Programming</tspan><tspan class="cc">:....</tspan><tspan class="value"> TypeScript, Python, Dart, Java</tspan></text>
-<text x="390" y="190"><tspan class="cc">. </tspan><tspan class="key">Languages.Computer</tspan><tspan class="cc">:...............</tspan><tspan class="value"> Astro, HTML, CSS, YAML</tspan></text>
-<text x="390" y="210"><tspan class="cc">. </tspan><tspan class="key">Languages.Real</tspan><tspan class="cc">:.........................</tspan><tspan class="value"> Chinese, English</tspan></text>
-<text x="390" y="250"><tspan class="cc">. </tspan><tspan class="key">Hobbies.Software</tspan><tspan class="cc">:....</tspan><tspan class="value"> blog, image classification, miniapp</tspan></text>
-<text x="390" y="270"><tspan class="cc">. </tspan><tspan class="key">Hobbies.Hardware</tspan><tspan class="cc">:..........</tspan><tspan class="value"> robot sim, self-hosted server</tspan></text>
-<text x="390" y="310"><tspan class="key">- Contact</tspan></text>
-<line x1="496" y1="305" x2="970" y2="305" stroke="#d0d7de" stroke-width="1.5"/>
-<text x="390" y="330"><tspan class="cc">. </tspan><tspan class="key">Blog</tspan><tspan class="cc">:.........................................</tspan><tspan class="value"> yiyu14.top</tspan></text>
-<text x="390" y="350"><tspan class="cc">. </tspan><tspan class="key">GitHub</tspan><tspan class="cc">:...........................................</tspan><tspan class="value"> cixiy1</tspan></text>
-<text x="390" y="370"><tspan class="cc">. </tspan><tspan class="key">Location</tspan><tspan class="cc">:...............................</tspan><tspan class="value"> Guangdong, China</tspan></text>
-<text x="390" y="410"><tspan class="key">- GitHub Stats</tspan></text>
-<line x1="544" y1="405" x2="970" y2="405" stroke="#d0d7de" stroke-width="1.5"/>
-<text x="390" y="430"><tspan class="cc">. </tspan><tspan class="key">Repos</tspan><tspan class="cc">:..................</tspan><tspan class="value"> 12</tspan><tspan class="cc">. </tspan><tspan class="key">Stars</tspan><tspan class="cc">:..................</tspan><tspan class="value"> 15</tspan></text>
-<text x="390" y="450"><tspan class="cc">. </tspan><tspan class="key">Followers</tspan><tspan class="cc">:...............</tspan><tspan class="value"> 6</tspan><tspan class="cc">. </tspan><tspan class="key">Following</tspan><tspan class="cc">:...............</tspan><tspan class="value"> 3</tspan></text>
-<text x="390" y="470"><tspan class="cc">. </tspan><tspan class="key">Top lang</tspan><tspan class="cc">:.............................</tspan><tspan class="value"> Python, TypeScript</tspan></text>
-<text x="390" y="490"><tspan class="cc">. updated 2026-12-14 by GitHub Actions</tspan></text>
+<text x="390" y="110"><tspan class="cc">. </tspan><tspan class="key">Languages.Programming</tspan><tspan class="cc">:..........</tspan><tspan class="value"> Python, TypeScript, Dart</tspan></text>
+<text x="390" y="130"><tspan class="cc">. </tspan><tspan class="key">Languages.Computer</tspan><tspan class="cc">:..............</tspan><tspan class="value"> Astro, Vue, CSS, Svelte</tspan></text>
+<text x="390" y="150"><tspan class="cc">. </tspan><tspan class="key">Languages.Real</tspan><tspan class="cc">:.........................</tspan><tspan class="value"> Chinese, English</tspan></text>
+<text x="390" y="190"><tspan class="cc">. </tspan><tspan class="key">Hobbies.Software</tspan><tspan class="cc">:....</tspan><tspan class="value"> blog, image classification, miniapp</tspan></text>
+<text x="390" y="210"><tspan class="cc">. </tspan><tspan class="key">Hobbies.Hardware</tspan><tspan class="cc">:..........</tspan><tspan class="value"> robot sim, self-hosted server</tspan></text>
+<text x="390" y="230"><tspan class="cc">. </tspan><tspan class="key">Projects</tspan><tspan class="cc">:....................</tspan><tspan class="value"> Fatfish-Study-Platform, go2</tspan></text>
+<text x="390" y="270"><tspan class="key">- Contact</tspan></text>
+<line x1="496" y1="265" x2="970" y2="265" stroke="#d0d7de" stroke-width="1.5"/>
+<text x="390" y="290"><tspan class="cc">. </tspan><tspan class="key">Blog</tspan><tspan class="cc">:.........................................</tspan><tspan class="value"> yiyu14.top</tspan></text>
+<text x="390" y="310"><tspan class="cc">. </tspan><tspan class="key">GitHub</tspan><tspan class="cc">:...........................................</tspan><tspan class="value"> cixiy1</tspan></text>
+<text x="390" y="330"><tspan class="cc">. </tspan><tspan class="key">Location</tspan><tspan class="cc">:...............................</tspan><tspan class="value"> Guangdong, China</tspan></text>
+<text x="390" y="370"><tspan class="key">- GitHub Stats</tspan></text>
+<line x1="544" y1="365" x2="970" y2="365" stroke="#d0d7de" stroke-width="1.5"/>
+<text x="390" y="390"><tspan class="cc">. </tspan><tspan class="key">Repos</tspan><tspan class="cc">:..................</tspan><tspan class="value"> 12</tspan><tspan class="cc">. </tspan><tspan class="key">Stars</tspan><tspan class="cc">:..................</tspan><tspan class="value"> 15</tspan></text>
+<text x="390" y="410"><tspan class="cc">. </tspan><tspan class="key">Followers</tspan><tspan class="cc">:...............</tspan><tspan class="value"> 6</tspan><tspan class="cc">. </tspan><tspan class="key">Following</tspan><tspan class="cc">:...............</tspan><tspan class="value"> 3</tspan></text>
+<text x="390" y="430"><tspan class="cc">. </tspan><tspan class="key">Top lang</tspan><tspan class="cc">:.............................</tspan><tspan class="value"> Python, TypeScript</tspan></text>
+<text x="390" y="450"><tspan class="cc">. updated 2026-12-14 by GitHub Actions</tspan></text>
 </g>
 </svg>

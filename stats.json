@@ -4,6 +4,32 @@
   "stars": 15,
   "followers": 6,
   "following": 3,
+  "lang_bytes": {
+    "Python": 2960639,
+    "Dart": 1739872,
+    "Vue": 789107,
+    "JavaScript": 79806,
+    "CMake": 48799,
+    "Shell": 51003,
+    "C++": 56057,
+    "Swift": 9262,
+    "HTML": 163829,
+    "CSS": 189255,
+    "C": 3730,
+    "Kotlin": 2092,
+    "Objective-C": 152,
+    "Java": 27901,
+    "PHP": 21072,
+    "TypeScript": 1768340,
+    "Astro": 1019963,
+    "Svelte": 173515,
+    "Stylus": 32780,
+    "MDX": 12776
+  },
+  "top_repos": [
+    "Fatfish-Study-Platform",
+    "go2"
+  ],
   "top_langs": [
     "Python",
     "TypeScript"
