@@ -27,7 +27,7 @@ CONFIG = {
     # 仓库里有、但自己不会的语言（模板/主题带的字节），统计时直接过滤
     "lang_exclude": ["CSS", "Svelte"],
     # 标记/模板语言这行改成手写：仓库里有没有、用没用过，跟“会不会”是两回事
-    "computer": "HTML, Astro",
+    "computer": "Astro",   # 只会这一个；写 "" 整行消失
     "real": "Chinese, English",
     "hobby_sw": "blog, image classification, miniapp",
     "hobby_hw": "robot sim, self-hosted server",
@@ -316,18 +316,29 @@ def portrait_block(theme):
 def render(theme, stats):
     art = portrait_block(theme) if CONFIG["portrait"] == "braille" else image_block(theme)
 
+    # 配置留空的行整行不出现（写 "" 就消失，不用改代码）
     rows = [
         kv_row("OS", CONFIG["os"]),
         kv_row("Uptime", uptime(CONFIG["since"])),
         kv_row("IDE", CONFIG["ide"][0]),
         kv_row("IDE.JetBrains", CONFIG["ide"][1]),
         "",
-        kv_row(PROG_KEY, ", ".join(prog_list(stats)) or "-"),
-        kv_row("Languages.Markup", CONFIG["computer"]),
-        kv_row("Languages.Real", CONFIG["real"]),
-        "",
-        kv_row("Hobbies.Software", CONFIG["hobby_sw"]),
-        kv_row("Hobbies.Hardware", CONFIG["hobby_hw"]),
+    ]
+    for key, value in (
+        (PROG_KEY, ", ".join(prog_list(stats))),
+        ("Languages.Markup", CONFIG.get("computer", "")),
+        ("Languages.Real", CONFIG.get("real", "")),
+    ):
+        if value:
+            rows.append(kv_row(key, value))
+    rows.append("")
+    for key, value in (
+        ("Hobbies.Software", CONFIG.get("hobby_sw", "")),
+        ("Hobbies.Hardware", CONFIG.get("hobby_hw", "")),
+    ):
+        if value:
+            rows.append(kv_row(key, value))
+    rows += [
         "",
         ("sec", "- Contact"),
         *[kv_row(key, value) for key, value in CONFIG["contact"]],
