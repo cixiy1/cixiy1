@@ -20,13 +20,15 @@ CONFIG = {
     "since": "2022-04-03",  # 想显示真实生日就换成生日
     "portrait": "braille",   # braille：盲文点阵；image：直接内嵌头像图
     "os": "macOS, Linux",    # 你自己删减，写进来的都会原样显示
+    # 两行 IDE：第一行通用编辑器，第二行 JetBrains 系（IntelliJ 用 IDEA 缩写省宽度）
+    "ide": ("VSCode, Android Studio", "IDEA, PyCharm, WebStorm, PhpStorm, CLion"),
     "real": "Chinese, English",
     "hobby_sw": "blog, image classification, miniapp",
     "hobby_hw": "robot sim, self-hosted server",
     "contact": [
         ("Blog", "yiyu14.top"),
         ("GitHub", "cixiy1"),
-        ("Location", "Guangdong, China"),
+        ("Location", "Guangzhou, Guangdong"),
     ],
 }
 # 卡片几何：字号 16px 的等宽字体，单字符约 9.6px（Menlo）、最宽 10.3px（部分回退字体）
@@ -186,7 +188,9 @@ def kv_row(key, value, width=TOTAL_CHARS):
 
 # 一行塞两个指标：左右各占一半宽度，两个数分别靠各自的右边界
 def kv_pair(key_a, val_a, key_b, val_b):
-    return kv_row(key_a, val_a, TOTAL_CHARS // 2) + kv_row(key_b, val_b, TOTAL_CHARS // 2)
+    # 两半必须加起来正好等于 TOTAL_CHARS，否则这一行会比别的短一截、右边缘不齐
+    half = TOTAL_CHARS // 2
+    return kv_row(key_a, val_a, half) + kv_row(key_b, val_b, TOTAL_CHARS - half)
 
 
 # 小节标题：横线用 line 画，不吃破折号宽度；标题文本单独一段
@@ -300,6 +304,8 @@ def render(theme, stats):
     rows = [
         kv_row("OS", CONFIG["os"]),
         kv_row("Uptime", uptime(CONFIG["since"])),
+        kv_row("IDE", CONFIG["ide"][0]),
+        kv_row("IDE.JetBrains", CONFIG["ide"][1]),
         "",
         kv_row("Languages.Programming", ", ".join(ranked_langs(stats, False)[:3]) or "-"),
         kv_row("Languages.Computer", ", ".join(ranked_langs(stats, True)[:4]) or "-"),
