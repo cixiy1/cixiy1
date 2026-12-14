@@ -22,8 +22,8 @@ CONFIG = {
     "os": "macOS, Linux",    # 你自己删减，写进来的都会原样显示
     # 两行 IDE：第一行通用编辑器，第二行 JetBrains 系（IntelliJ 用 IDEA 缩写省宽度）
     "ide": ("VSCode, Android Studio", "IDEA, PyCharm, WebStorm, PhpStorm, CLion"),
-    # 自动统计按字节排，占比小的语言永远进不了前三；点名要显示的写这里
-    "prog_pin": ["PHP"],
+    # 语言三行是「自己会不会」，手写为准；prog 留空才回退到 GitHub 字节占比前 3
+    "prog": "Python, TypeScript, Dart, PHP, Java",
     # 仓库里有、但自己不会的语言（模板/主题带的字节），统计时直接过滤
     "lang_exclude": ["CSS", "Svelte"],
     # 标记/模板语言这行改成手写：仓库里有没有、用没用过，跟“会不会”是两回事
@@ -42,6 +42,7 @@ CONFIG = {
 CANVAS_W, CANVAS_H = 985, 530
 TEXT_X = 390
 TOTAL_CHARS = 59
+PROG_KEY = "Languages.Code"   # 21 字符的 .Programming 装不下 5 个语言
 CHAR_W = 9.63
 CHAR_W_WORST = 9.7
 AVATAR = {"x": 30, "y": 95, "size": 340, "r": 18}
@@ -173,13 +174,11 @@ def uptime(since):
 MARKUP = {"HTML", "CSS", "SCSS", "Sass", "Less", "Vue", "Svelte", "Astro"}
 
 
-# 编程语言：自动取字节占比前三，再追加 prog_pin；放不下就从尾部裁，绝不越界
+# 编程语言：以 CONFIG["prog"] 手写为准；留空则用字节占比前 3，放不下就从尾部裁
 def prog_list(stats):
-    langs = ranked_langs(stats)[:3]
-    for pin in CONFIG.get("prog_pin") or []:
-        if pin not in langs:
-            langs.append(pin)
-    while langs and 4 + len("Languages.Programming") + len(", ".join(langs)) > TOTAL_CHARS:
+    manual = CONFIG.get("prog") or ""
+    langs = [x.strip() for x in manual.split(",") if x.strip()] or ranked_langs(stats)[:3]
+    while langs and 4 + len(PROG_KEY) + len(", ".join(langs)) > TOTAL_CHARS:
         langs.pop()
     return langs
 
@@ -325,8 +324,8 @@ def render(theme, stats):
         kv_row("IDE", CONFIG["ide"][0]),
         kv_row("IDE.JetBrains", CONFIG["ide"][1]),
         "",
-        kv_row("Languages.Programming", ", ".join(prog_list(stats)) or "-"),
-        kv_row("Languages.Computer", CONFIG["computer"]),
+        kv_row(PROG_KEY, ", ".join(prog_list(stats)) or "-"),
+        kv_row("Languages.Markup", CONFIG["computer"]),
         kv_row("Languages.Real", CONFIG["real"]),
         "",
         kv_row("Hobbies.Software", CONFIG["hobby_sw"]),
