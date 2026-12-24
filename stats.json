@@ -1,34 +1,30 @@
 {
   "login": "cixiy1",
-  "repos": 12,
+  "repos": 13,
   "stars": 15,
   "followers": 6,
   "following": 3,
   "lang_bytes": {
-    "Python": 2963067,
-    "Dart": 1739872,
-    "Vue": 789107,
-    "JavaScript": 79806,
-    "CMake": 48799,
-    "Shell": 51003,
-    "C++": 56057,
-    "Swift": 9262,
-    "HTML": 163829,
-    "CSS": 189255,
-    "C": 3730,
-    "Kotlin": 2092,
-    "Objective-C": 152,
+    "Python": 445373,
+    "Dart": 209369,
+    "Vue": 309733,
+    "JavaScript": 31988,
+    "CMake": 9291,
+    "Shell": 7651,
+    "C++": 5004,
+    "Swift": 2172,
+    "HTML": 2629,
+    "CSS": 3978,
+    "C": 754,
+    "Kotlin": 122,
+    "Objective-C": 38,
     "Java": 27901,
     "PHP": 21072,
-    "TypeScript": 1768340,
-    "Astro": 1019963,
-    "Svelte": 173515,
-    "Stylus": 32780,
-    "MDX": 12776
+    "TypeScript": 563455
   },
   "top_langs": [
-    "Python",
-    "TypeScript"
+    "TypeScript",
+    "Python"
   ],
-  "updated": "2026-12-23"
+  "updated": "2026-12-24"
 }
