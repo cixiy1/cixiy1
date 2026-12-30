@@ -5,30 +5,30 @@
   "followers": 6,
   "following": 3,
   "lang_bytes": {
-    "Python": 3085498,
+    "Python": 3093156,
     "Dart": 1850721,
-    "Vue": 789578,
-    "JavaScript": 148994,
+    "Vue": 871789,
+    "JavaScript": 262317,
     "CMake": 48799,
     "Shell": 51753,
     "C++": 56057,
     "Swift": 9373,
-    "HTML": 166110,
-    "CSS": 202953,
+    "HTML": 173770,
+    "CSS": 228932,
     "C": 3730,
     "Kotlin": 2092,
     "Objective-C": 152,
     "Java": 27901,
     "PHP": 21072,
-    "TypeScript": 1770287,
-    "Astro": 1017806,
-    "Svelte": 170135,
+    "TypeScript": 2046731,
+    "Astro": 1088286,
+    "Svelte": 281502,
     "Stylus": 32780,
     "MDX": 12776
   },
   "top_langs": [
     "Python",
-    "Dart"
+    "TypeScript"
   ],
-  "updated": "2026-12-29"
+  "updated": "2026-12-30"
 }
